@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #fe001a; /* Coca-Cola Red */
+  --color-secondary: #000000;
+  --color-accent: #ffffff;
+  --color-gym-gray: #111111;
+  --color-gym-card: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white antialiased font-sans;
+    background: linear-gradient(135deg, #000000 0%, #111111 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Gym Chain Style - Bold & Energetic */
+  .gym-card {
+    @apply bg-white text-black overflow-hidden transition-all duration-300;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 95% 100%, 0 100%); /* FIFA-like sharp corner */
+  }
+
+  .gym-card:hover {
+    @apply border-primary;
+    transform: scale(1.02);
+  }
+
+  .fifa-title {
+    @apply font-black uppercase italic tracking-tighter;
+    font-size: clamp(2rem, 8vw, 6rem);
+    line-height: 0.9;
+  }
+
+  .coke-button {
+    @apply bg-primary text-white font-black uppercase px-8 py-3 rounded-full transition-all duration-300 hover:scale-110 active:scale-95;
+    box-shadow: 0 4px 15px rgba(254, 0, 26, 0.4);
+  }
+
+  .intensity-label {
+    @apply bg-yellow-400 text-black px-3 py-1 text-[10px] font-black uppercase tracking-widest italic;
+  }
+
+  .fifa-grid {
+    @apply grid gap-6;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  /* CRM Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-black/20;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-primary/20 hover:bg-primary/50 transition-colors;
+  }
+}
